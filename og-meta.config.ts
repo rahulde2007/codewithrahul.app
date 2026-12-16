@@ -3,7 +3,7 @@
  * Used by: server-side (api/og for crawlers) + client-side (SEO component)
  */
 
-const SITE_URL = 'https://code-with-rahul.vercel.app';
+const SITE_URL = 'https://codewith-rahul.vercel.app';
 
 export type PageMeta = {
   title: string;

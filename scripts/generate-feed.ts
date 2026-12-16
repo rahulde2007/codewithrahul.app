@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { blogPostsData } from '../src/data/blogs';
 
-const SITE_URL = 'https://code-with-rahul.vercel.app';
+const SITE_URL = 'https://codewith-rahul.vercel.app';
 const FEED_PATH = path.join(process.cwd(), 'public', 'feed.xml');
 const MAX_DESCRIPTION_LENGTH = 200;
 
