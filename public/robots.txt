@@ -2,4 +2,4 @@ User-agent: *
 Disallow:
 
 # Allow crawlers to find the sitemap quickly
-Sitemap: https://code-with-rahul.vercel.app/sitemap.xml
+Sitemap: https://codewith-rahul.vercel.app/sitemap.xml
