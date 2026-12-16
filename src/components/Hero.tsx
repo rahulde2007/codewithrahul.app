@@ -18,9 +18,41 @@ import useUIStore from '../store/useUIStore';
 const technologyBadgeClassName =
   'inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground align-middle whitespace-nowrap transition-colors hover:border-foreground/30 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
+const GITHUB_FOLLOWERS_CACHE_KEY = 'github_followers_rahulde2007';
+
+let cachedGithubFollowers: number | null = null;
+
+const getKolkataTime = () =>
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  })
+    .format(new Date())
+    .toLowerCase();
+
+const readCachedFollowers = (): number | null => {
+  if (cachedGithubFollowers !== null) return cachedGithubFollowers;
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(GITHUB_FOLLOWERS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      cachedGithubFollowers = parsed;
+      return parsed;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return null;
+};
+
 const Hero = () => {
   const { isSoundEnabled, toggleSound } = useUIStore();
-  const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
+  const [kolkataTime, setKolkataTime] = useState<string>(getKolkataTime);
+  const [githubFollowers, setGithubFollowers] = useState<number | null>(readCachedFollowers);
   const [copiedTerminal, setCopiedTerminal] = useState(false);
   const [avatarTheme, setAvatarTheme] = useState<'logo' | 'avatar'>(() => {
     const saved = localStorage.getItem('avatar_theme');
@@ -49,25 +81,50 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    // Fetch GitHub follower count dynamically using the configured GitHub username
+    const interval = setInterval(() => {
+      setKolkataTime(getKolkataTime());
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (readCachedFollowers() !== null) return;
+    let isMounted = true;
+
     fetch('https://api.github.com/users/rahulde2007')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
+        if (!isMounted) return;
         if (data && typeof data.followers === 'number') {
+          cachedGithubFollowers = data.followers;
           setGithubFollowers(data.followers);
+          try {
+            sessionStorage.setItem(GITHUB_FOLLOWERS_CACHE_KEY, String(data.followers));
+          } catch {
+            // Ignore storage access errors
+          }
         }
       })
       .catch((err) => console.error('Failed to fetch GitHub followers:', err));
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // Format the followers count nicely
-  const formatFollowers = (count: number | null) => {
-    if (count === null) return '2.2k';
+  // Format the followers count compactly without faking a fallback value
+  const formatFollowers = (count: number | null): string | null => {
+    if (count === null) return null;
     if (count >= 1000) {
       return `${(count / 1000).toFixed(1)}k`;
     }
     return count.toString();
   };
+
+  const formattedFollowers = formatFollowers(githubFollowers);
 
   return (
     <section
@@ -150,23 +207,10 @@ const Hero = () => {
             />
           </div>
 
-          <div className="pb-2 md:pb-4">
-            <Tooltip>
-              <TooltipTrigger>
-                <a
-                  href="https://github.com/rahulde2007/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-card/90 backdrop-blur-sm border border-border text-muted-foreground hover:text-foreground text-xs font-medium transition duration-200 select-none shadow-sm cursor-pointer"
-                >
-                  <GithubIcon size="14" className="stroke-current inline" />
-                  <span>{formatFollowers(githubFollowers)}</span>
-                </a>
-              </TooltipTrigger>
-              <TooltipContent side="top">
-                <p>Follow me!</p>
-              </TooltipContent>
-            </Tooltip>
+          <div className="pb-2 md:pb-3 flex items-center gap-1.5 text-[13px] sm:text-sm font-hanken font-normal text-muted-foreground select-none">
+            <span>Kolkata, IN</span>
+            <span className="h-3.5 w-[1px] bg-border" aria-hidden="true" />
+            <span className="tabular-nums">{kolkataTime}</span>
           </div>
         </div>
 
@@ -202,14 +246,15 @@ const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => tinyTick()}
-                  aria-label="GitHub"
+                  aria-label={formattedFollowers ? `GitHub ${formattedFollowers}` : 'GitHub'}
+                  title={formattedFollowers ? `GitHub ${formattedFollowers}` : 'GitHub'}
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <GithubIcon size="20" className="w-5 h-5 sm:w-[18px] sm:h-[18px] stroke-current" />
                 </a>
               </TooltipTrigger>
               <TooltipContent side="top">
-                <p>GitHub</p>
+                <p>{formattedFollowers ? `GitHub ${formattedFollowers}` : 'GitHub'}</p>
               </TooltipContent>
             </Tooltip>
 
