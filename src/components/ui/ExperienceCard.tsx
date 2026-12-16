@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { ExperienceInterface } from '../../constants/experience';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip';
+import { tinyTick } from '../../lib/sounds';
 
 const renderFormattedDescription = (text: string): React.ReactNode => {
     const parts = text.split(/\*(.*?)\*/g);
@@ -135,6 +136,7 @@ export function ExperienceCard({ experience, isOpen, onClick, alwaysOpen = false
                                         <Tooltip key={techIndex}>
                                             <TooltipTrigger>
                                                 <div
+                                                    onMouseEnter={() => tinyTick()}
                                                     className="w-5 h-5 flex items-center justify-center transition-all duration-300 hover:scale-125 cursor-pointer [&>svg]:w-[17px] [&>svg]:h-[17px] filter hover:brightness-110"
                                                     aria-label={technology.name}
                                                 >

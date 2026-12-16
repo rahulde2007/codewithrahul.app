@@ -6,7 +6,7 @@ import { usePhotoLikes } from '../hooks/usePhotoLikes';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import SlideshowControls from '../components/ui/SlideshowControls';
 import CategorySelector from '../components/ui/CategorySelector';
-import { playSound } from '../lib/utils';
+import { like, playAudioFile } from '../lib/sounds';
 
 const calculatePhotoCategoryCounts = () => {
   const counts: Record<string, number> = {};
@@ -41,7 +41,7 @@ const Photos = () => {
     const [showHeart, setShowHeart] = useState<Record<string, boolean>>({});
     const [isPlaying, setIsPlaying] = useState(true);
 
-    const playClickSound = () => playSound('/Audio/mouse-click.mp3', 0.2);
+    const playClickSound = () => playAudioFile('/Audio/mouse-click.mp3', 0.07);
 
     // Swipe functionality
     const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -183,6 +183,7 @@ const Photos = () => {
     const handleLoveClick = async (photoId: string, e?: React.MouseEvent) => {
         if (e) e.stopPropagation(); // Prevent triggering carousel navigation
 
+        like();
         // Trigger big heart animation regardless of whether already loved
         setShowHeart(prev => ({ ...prev, [photoId]: true }));
         setTimeout(() => {

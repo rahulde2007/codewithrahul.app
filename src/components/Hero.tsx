@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Database, Earth, FileText, Network, ServerCog } from 'lucide-react';
+import { Database, Earth, FileText, Network, ServerCog, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { SiC, SiCplusplus, SiHtml5, SiPython } from 'react-icons/si';
 import {
@@ -12,12 +12,14 @@ import TerminalIcon from './svgs/TerminalIcon';
 import { Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 import ScrollReveal from './ui/ScrollReveal';
-import { playSound } from '../lib/utils';
+import { metricUp, tinyTick } from '../lib/sounds';
+import useUIStore from '../store/useUIStore';
 
 const technologyBadgeClassName =
   'inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground align-middle whitespace-nowrap transition-colors hover:border-foreground/30 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 const Hero = () => {
+  const { isSoundEnabled, toggleSound } = useUIStore();
   const [githubFollowers, setGithubFollowers] = useState<number | null>(null);
   const [copiedTerminal, setCopiedTerminal] = useState(false);
   const [avatarTheme, setAvatarTheme] = useState<'logo' | 'avatar'>(() => {
@@ -25,15 +27,19 @@ const Hero = () => {
     return (saved as 'logo' | 'avatar') || 'logo';
   });
 
-  const playClickSound = () => playSound('/Audio/public_audio_toggle-on.MP3', 0.1);
-
   const handleThemeClick = () => {
-    playClickSound();
+    metricUp();
     setAvatarTheme((prev) => {
       const next = prev === 'logo' ? 'avatar' : 'logo';
       localStorage.setItem('avatar_theme', next);
       return next;
     });
+  };
+
+  const handleSoundToggle = () => {
+    const willEnable = !isSoundEnabled;
+    toggleSound();
+    if (willEnable) tinyTick(true);
   };
 
   const handleCopyTerminal = () => {
@@ -195,6 +201,7 @@ const Hero = () => {
                   href="https://github.com/rahulde2007/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   aria-label="GitHub"
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
@@ -212,6 +219,7 @@ const Hero = () => {
                   href="https://x.com/rahulde_937"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   aria-label="X (Twitter)"
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
@@ -229,6 +237,7 @@ const Hero = () => {
                   href="https://www.linkedin.com/in/rahul-de-dev2026?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onMouseEnter={() => tinyTick()}
                   aria-label="LinkedIn"
                   className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center cursor-pointer shadow-sm"
                 >
@@ -251,12 +260,32 @@ const Hero = () => {
                   <Earth className="w-5 h-5 sm:w-[18px] sm:h-[18px]" />
                 </button>
               </TooltipTrigger>
+              <TooltipContent side="top">
+                <p>Change Avatar Theme</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger>
+                <button
+                  type="button"
+                  onClick={handleSoundToggle}
+                  aria-label={isSoundEnabled ? 'Mute Sound' : 'Unmute Sound'}
+                  className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center justify-center cursor-pointer shadow-sm"
+                >
+                  {isSoundEnabled ? (
+                    <Volume2 className="w-5 h-5 sm:w-[18px] sm:h-[18px]" />
+                  ) : (
+                    <VolumeX className="w-5 h-5 sm:w-[18px] sm:h-[18px]" />
+                  )}
+                </button>
+              </TooltipTrigger>
               <TooltipContent
                 side="top"
                 className="right-0 w-max max-w-[calc(100vw-3.5rem)] whitespace-normal text-center md:right-auto md:w-auto md:max-w-none md:whitespace-nowrap md:text-left"
                 arrowClassName="right-4 sm:right-3.5 left-auto translate-x-0 md:right-auto md:left-1/2 md:-translate-x-1/2"
               >
-                <p>Change Avatar Theme</p>
+                <p>{isSoundEnabled ? 'Sound On' : 'Sound Off'}</p>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -348,6 +377,7 @@ const Hero = () => {
         <div className="flex flex-wrap items-center gap-3 mt-8 px-1">
           <Link
             to="/resume"
+            onMouseEnter={() => tinyTick()}
             className="flex items-center gap-1.5 px-3.5 py-2 font-hanken rounded-lg border border-input bg-background hover:bg-accent hover:text-accent-foreground text-foreground font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -355,6 +385,7 @@ const Hero = () => {
           </Link>
           <Link
             to="/about"
+            onMouseEnter={() => tinyTick()}
             className="flex items-center gap-2 sm:gap-1.5 px-4 py-2.5 sm:px-3.5 sm:py-2 font-hanken rounded-lg bg-neutral-800 dark:bg-foreground hover:bg-zinc-700 dark:hover:bg-foreground/90 text-white dark:text-background font-medium text-sm sm:text-xs transition-all duration-200 shadow-sm"
           >
             <img

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { books } from './Bookshelf';
 import useThemeStore from '../store/useThemeStore';
-import { playSound } from '../lib/utils';
+import { playAudioFile } from '../lib/sounds';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -81,7 +81,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose: propOn
     item.action();
   };
 
-  const playClickSound = () => playSound('/Audio/mouse-click.mp3', 0.2);
+  const playClickSound = () => playAudioFile('/Audio/mouse-click.mp3', 0.07);
 
   // Define all search items with proper categorization
   const searchItems: SearchItem[] = [

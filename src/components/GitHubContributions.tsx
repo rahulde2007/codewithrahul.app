@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useInView } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import ScrollReveal from './ui/ScrollReveal';
+import { loadingTick } from '../lib/sounds';
 import { GITHUB_PROFILE_URL, GITHUB_USERNAME } from '../constants/github';
 import type { ContributionCalendar, ContributionDay } from '../lib/githubContributions';
 
@@ -242,11 +243,7 @@ const GitHubContributions = () => {
   }, [tooltip]);
 
   const playClickSound = () => {
-    const audio = new Audio('/Audio/mouse-click.mp3');
-    audio.volume = 0.2;
-    audio.play().catch((audioError) => {
-      console.debug('Contribution year selector audio was unavailable:', audioError);
-    });
+    loadingTick();
   };
 
   return (
