@@ -11,6 +11,7 @@ import Projects from './components/Projects';
 import Blog from './components/Blog';
 import Footer from './components/layout/Footer';
 import GitHubContributions from './components/GitHubContributions';
+import GitHubPullRequests from './components/GitHubPullRequests';
 import Tools from './components/Tools';
 import Bookshelf from './components/Bookshelf';
 import Cta from './components/Cta';
@@ -73,6 +74,7 @@ const AnimatedRoutes = () => {
               <Experience />
               <Projects />
               <GitHubContributions />
+              <GitHubPullRequests />
               <Blog />
               <Tools />
               <Bookshelf />
