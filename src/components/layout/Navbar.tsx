@@ -4,7 +4,7 @@ import useUIStore from '../../store/useUIStore';
 import useAppStore from '../../store/useAppStore';
 import ThemeSwitch from '../common/ThemeSwitch';
 import BrandLogo from './BrandLogo';
-import { playSound } from '../../lib/utils';
+import { mouseClick, searchTap } from '../../lib/sounds';
 
 const Navbar = () => {
   const location = useLocation();
@@ -13,7 +13,7 @@ const Navbar = () => {
 
   const isBlogContentPage = (location.pathname.startsWith('/blog/') && location.pathname !== '/blog') || location.pathname.startsWith('/thoughts/');
 
-  const playClickSound = () => playSound('/Audio/link_sound.mp3', 0.1);
+  const playClickSound = () => mouseClick();
 
   // Keyboard shortcut for command palette
   useEffect(() => {
@@ -106,7 +106,7 @@ const Navbar = () => {
                   type="button"
                   onClick={() => {
                     setCommandPaletteOpen(true);
-                    playClickSound();
+                    searchTap();
                   }}
                   className="pl-3.5 pr-1.5 py-1 rounded-xl bg-card border border-border hover:bg-accent transition-all duration-200 flex items-center gap-3 text-sm font-hanken font-medium shadow-sm"
                   title="Search (Ctrl+K)"
@@ -181,7 +181,7 @@ const Navbar = () => {
             type="button"
             onClick={() => {
               setCommandPaletteOpen(true);
-              playClickSound();
+              searchTap();
             }}
             className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
           >

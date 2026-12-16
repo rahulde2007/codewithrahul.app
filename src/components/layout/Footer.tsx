@@ -8,7 +8,7 @@ import {
 } from '../icons/SocialIcons';
 import { CONTACT_EMAIL } from '../../lib/contact';
 import { useVisitorCount } from '../../hooks/useVisitorCount';
-import { playSound } from '../../lib/utils';
+import { mouseClick, tinyTick } from '../../lib/sounds';
 
 // Helper to get ordinal suffix (st, nd, rd, th)
 export const getOrdinalSuffix = (n: number): string => {
@@ -99,7 +99,7 @@ const socialLinks = [
 const Footer = () => {
   const { visitorCount } = useVisitorCount();
 
-  const playClickSound = () => playSound('/Audio/link_sound.mp3', 0.1);
+  const playClickSound = () => mouseClick();
 
   return (
     <footer className="bg-background pt-20 pb-16 relative">
@@ -184,6 +184,7 @@ const Footer = () => {
                     aria-label={link.label}
                     title={link.label}
                     onClick={playClickSound}
+                    onMouseEnter={() => tinyTick()}
                     className="group w-10 h-10 border border-border bg-card hover:bg-accent rounded-lg flex items-center justify-center transition-all duration-300"
                   >
                     {link.icon}

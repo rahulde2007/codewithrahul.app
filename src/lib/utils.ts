@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { playAudioFile } from "./sounds";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -12,12 +13,5 @@ export function isLocalhost(): boolean {
 }
 
 export function playSound(src: string, volume = 0.1): void {
-  if (typeof Audio === 'undefined') return;
-  try {
-    const audio = new Audio(src);
-    audio.volume = volume;
-    audio.play().catch(() => {});
-  } catch {
-    // Audio playback not supported or blocked
-  }
+  playAudioFile(src, volume);
 }

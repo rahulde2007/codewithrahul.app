@@ -9,7 +9,7 @@ import {
 import { VisualStudioCode } from '../components/svgs/VisualStudioCode';
 import { Chrome } from '../components/svgs/Chrome';
 import ScrollReveal from '../components/ui/ScrollReveal';
-import { playSound } from '../lib/utils';
+import { loadingTick, tinyTick } from '../lib/sounds';
 
 export default function Extensions() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -18,10 +18,8 @@ export default function Extensions() {
     window.scrollTo(0, 0);
   }, []);
 
-  const playClickSound = () => playSound('/Audio/link_sound.mp3', 0.1);
-
   const handleCopy = (text: string) => {
-    playClickSound();
+    loadingTick();
     navigator.clipboard.writeText(text);
     setCopied(text);
     setTimeout(() => setCopied(null), 1500);
@@ -180,6 +178,7 @@ export default function Extensions() {
                     href={ext.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onMouseEnter={() => tinyTick()}
                     className="text-muted-foreground hover:text-foreground transition font-supreme"
                   >
                     {ext.name}

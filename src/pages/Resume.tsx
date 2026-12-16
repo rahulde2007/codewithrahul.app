@@ -3,8 +3,10 @@ import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { ChevronLeft, ChevronRight, Download, Minus, Plus } from 'lucide-react';
+import { FaGoogleDrive } from 'react-icons/fa';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import { SectionButton } from '../components/ui/SectionButton';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../components/ui/tooltip';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -12,6 +14,7 @@ const GOOGLE_DRIVE_FILE_ID = '1-_oTUMZuCiR203pV-hAcWzXeC4WCUpIL';
 const RESUME_PDF_URL = '/assets/Rahul-De-Resume.pdf';
 const RESUME_DOWNLOAD_FILENAME = 'Rahul-De-Resume.pdf';
 const GOOGLE_DRIVE_EMBED_URL = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/preview`;
+const GOOGLE_DRIVE_VIEW_URL = `https://drive.google.com/file/d/${GOOGLE_DRIVE_FILE_ID}/view`;
 
 const MIN_ZOOM = 50;
 const MAX_ZOOM = 200;
@@ -315,13 +318,37 @@ const Resume = () => {
           </div>
         </ScrollReveal>
 
+        {/* Google Drive Link */}
+        <div className="w-full flex justify-end mb-3">
+          <Tooltip>
+            <TooltipTrigger>
+              <a
+                href={GOOGLE_DRIVE_VIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Resume in Google Drive"
+                className="w-9 h-9 rounded-full border border-border bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-all duration-200 flex items-center justify-center shadow-sm"
+              >
+                <FaGoogleDrive className="w-4 h-4" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent
+              side="top"
+              className="right-0 w-max max-w-[calc(100vw-3.5rem)] whitespace-nowrap text-center md:right-auto md:w-auto"
+              arrowClassName="right-3.5 left-auto translate-x-0 md:right-auto md:left-1/2 md:-translate-x-1/2"
+            >
+              <p>Open in Google Drive</p>
+            </TooltipContent>
+          </Tooltip>
+        </div>
+
         {/* Resume Viewer */}
         <div className="w-full flex justify-center">
-          <div className="relative w-full rounded-xl border border-border bg-[#111113] shadow-2xl overflow-hidden">
+          <div className="relative w-full h-[65vh] sm:h-[75vh] min-w-0 rounded-xl border border-border bg-[#111113] shadow-2xl overflow-hidden">
             {showFallback ? (
               <iframe
                 src={GOOGLE_DRIVE_EMBED_URL}
-                className="w-full h-[65vh] sm:h-[80vh] border-0 bg-[#111113]"
+                className="w-full h-full border-0 bg-[#111113]"
                 title="Resume Viewer"
                 allowFullScreen
               />
@@ -340,10 +367,10 @@ const Resume = () => {
                 {/* Dark Scrollable Viewer Viewport */}
                 <div
                   ref={viewerViewportRef}
-                  className="w-full overflow-auto px-3 pt-4 pb-16 sm:px-6 sm:pt-6 sm:pb-20 min-h-[260px] sm:min-h-[420px] max-h-[75vh] flex flex-col"
+                  className="w-full h-full overflow-auto px-3 pt-4 pb-16 sm:px-6 sm:pt-6 sm:pb-20 flex flex-col"
                 >
                   <div className="my-auto min-w-full w-fit flex justify-center">
-                    <div className="relative bg-white rounded-md shadow-[0_12px_36px_rgba(0,0,0,0.55)] overflow-hidden">
+                    <div className="relative shrink-0 bg-white rounded-md shadow-[0_12px_36px_rgba(0,0,0,0.55)] overflow-hidden">
                       <canvas
                         ref={canvasRef}
                         aria-label={`Resume page ${pageNumber} of ${numPages}`}
