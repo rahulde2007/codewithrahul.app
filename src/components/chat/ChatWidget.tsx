@@ -11,26 +11,11 @@ type ChatMessage = {
 const ChatWidget = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoaderVisible, setIsLoaderVisible] = useState(
-    () => document.body.classList.contains('km-loading'),
-  );
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messageEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    const updateLoaderVisibility = () => {
-      setIsLoaderVisible(document.body.classList.contains('km-loading'));
-    };
-
-    updateLoaderVisibility();
-    const observer = new MutationObserver(updateLoaderVisibility);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -45,7 +30,6 @@ const ChatWidget = () => {
   }, [messages, isLoading]);
 
   const shouldHide =
-    isLoaderVisible ||
     location.pathname === '/contact' ||
     location.pathname === '/admin' ||
     location.pathname.startsWith('/contact/') ||
