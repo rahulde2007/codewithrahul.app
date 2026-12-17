@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import KineticPreloader from './components/loader/KineticPreloader';
 import ChatWidget from './components/chat/ChatWidget';
 import SEO from './components/SEO';
 import Navbar from './components/layout/Navbar';
@@ -105,11 +106,30 @@ const AnimatedRoutes = () => {
 const App = () => {
   const { isCommandPaletteOpen, setCommandPaletteOpen } = useUIStore();
   const { setActiveLink } = useAppStore();
+  const [isLoaderVisible, setIsLoaderVisible] = useState(true);
+
+  const handleLoaderDone = useCallback(() => {
+    setIsLoaderVisible(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaderVisible) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.classList.add('km-loading');
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.classList.remove('km-loading');
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLoaderVisible]);
 
   return (
     <Router>
       <ScrollToTop />
       <SEO />
+      {isLoaderVisible && <KineticPreloader onDone={handleLoaderDone} />}
       <ChatWidget />
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
         <Navbar />
