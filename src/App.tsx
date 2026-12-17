@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import KineticPreloader from './components/loader/KineticPreloader';
+import LogoLoader from './components/loader/LogoLoader';
 import ChatWidget from './components/chat/ChatWidget';
 import SEO from './components/SEO';
 import Navbar from './components/layout/Navbar';
@@ -129,7 +129,7 @@ const App = () => {
     <Router>
       <ScrollToTop />
       <SEO />
-      {isLoaderVisible && <KineticPreloader onDone={handleLoaderDone} />}
+      {isLoaderVisible && <LogoLoader onDone={handleLoaderDone} />}
       <ChatWidget />
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
         <Navbar />
