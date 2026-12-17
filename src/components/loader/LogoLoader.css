@@ -1,0 +1,166 @@
+.r-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  opacity: 1;
+  transition: opacity 480ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: all;
+}
+
+.r-loader--exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.r-loader__logo-wrap {
+  width: clamp(80px, 16vw, 116px);
+  height: clamp(96px, 19.2vw, 139px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  will-change: transform;
+  animation: r-loader-settle 650ms cubic-bezier(0.22, 1, 0.36, 1) 1750ms both;
+}
+
+.r-loader__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  overflow: visible;
+}
+
+/* Stage 1: Progressive outline draw */
+.r-loader__outline-group {
+  animation: r-loader-outline-fade 350ms ease-out 1650ms both;
+}
+
+.r-loader__outline-body,
+.r-loader__outline-leg {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.dark .r-loader__outline-body,
+.dark .r-loader__outline-leg {
+  stroke: #ffffff;
+}
+
+.r-loader__outline-body {
+  animation: r-loader-draw 900ms cubic-bezier(0.45, 0, 0.25, 1) 0ms forwards;
+}
+
+.r-loader__outline-leg {
+  animation: r-loader-draw 800ms cubic-bezier(0.45, 0, 0.25, 1) 180ms forwards;
+}
+
+/* Stage 2: Left-to-right solid fill reveal */
+.r-loader__fill-group {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+  animation: r-loader-fill 850ms cubic-bezier(0.22, 1, 0.36, 1) 850ms forwards;
+}
+
+.r-loader__cutout {
+  fill: transparent;
+}
+
+.r-loader__shadow {
+  fill: rgb(0 0 0 / 45%);
+}
+
+.r-loader__stroke,
+.r-loader__overlap {
+  fill: #000000;
+}
+
+.dark .r-loader__shadow {
+  fill: rgb(255 255 255 / 45%);
+}
+
+.dark .r-loader__stroke,
+.dark .r-loader__overlap {
+  fill: #ffffff;
+}
+
+@keyframes r-loader-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes r-loader-outline-fade {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes r-loader-fill {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes r-loader-settle {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.07);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r-loader {
+    transition-duration: 150ms;
+  }
+
+  .r-loader__logo-wrap,
+  .r-loader__outline-group,
+  .r-loader__outline-body,
+  .r-loader__outline-leg,
+  .r-loader__fill-group {
+    animation: none;
+    will-change: auto;
+  }
+
+  .r-loader__logo-wrap {
+    transform: none;
+  }
+
+  .r-loader__outline-group {
+    opacity: 0;
+  }
+
+  .r-loader__fill-group {
+    clip-path: inset(0 0% 0 0);
+  }
+}
