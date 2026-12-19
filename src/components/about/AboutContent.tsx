@@ -1,5 +1,6 @@
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
 import { FilmStripCard } from '../gallery/film-strip-card';
+import { MusicShelf } from './MusicShelf';
 
 export const AboutContent = () => {
 
@@ -23,7 +24,12 @@ export const AboutContent = () => {
                     My goal is to grow as a software developer by creating impactful solutions, embracing new challenges, and learning through every project I build.
                 </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-10 py-6 text-left">
+
+            <div className="mt-4">
+                <MusicShelf />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-10 py-6 mt-4 text-left border-t border-border">
                 <div className="md:col-span-1 flex items-center md:items-start gap-4 text-xs font-semibold uppercase tracking-widest text-muted-foreground font-mono">
                     <span>Education</span>
                     <div className="hidden md:block h-[1px] flex-1 bg-border mt-2"></div>
