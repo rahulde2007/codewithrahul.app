@@ -57,7 +57,7 @@ A personal developer portfolio and digital garden built with React, TypeScript, 
 ## Project Structure
 
 ```text
-code-with-rahul/
+CodeWithRahul/
 ├── api/                     # Vercel serverless functions (visit, views, likes, claps, photo-likes, contact, chat, github, og)
 ├── public/                  # Static assets, preview.png, resume PDF, and generated feed.xml
 ├── scripts/
