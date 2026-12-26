@@ -23,6 +23,9 @@ const GITHUB_FOLLOWERS_CACHE_KEY = 'github_followers_rahulde2007';
 
 let cachedGithubFollowers: number | null = null;
 
+const KOLKATA_TEMP_CACHE_KEY = 'kolkata_temp_cache';
+const KOLKATA_TEMP_TTL_MS = 10 * 60 * 1000;
+
 const getKolkataTime = () =>
   new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kolkata',
@@ -32,6 +35,24 @@ const getKolkataTime = () =>
   })
     .format(new Date())
     .toLowerCase();
+
+const getCachedKolkataTemp = (): number | null => {
+  try {
+    const raw = sessionStorage.getItem(KOLKATA_TEMP_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { temp?: number; ts?: number };
+    if (
+      typeof parsed.temp === 'number' &&
+      typeof parsed.ts === 'number' &&
+      Date.now() - parsed.ts < KOLKATA_TEMP_TTL_MS
+    ) {
+      return parsed.temp;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return null;
+};
 
 const readCachedFollowers = (): number | null => {
   if (cachedGithubFollowers !== null) return cachedGithubFollowers;
@@ -53,6 +74,7 @@ const readCachedFollowers = (): number | null => {
 const Hero = () => {
   const { isSoundEnabled, toggleSound } = useUIStore();
   const [kolkataTime, setKolkataTime] = useState<string>(getKolkataTime);
+  const [kolkataTemp, setKolkataTemp] = useState<number | null>(getCachedKolkataTemp);
   const [githubFollowers, setGithubFollowers] = useState<number | null>(readCachedFollowers);
   const [copiedTerminal, setCopiedTerminal] = useState(false);
   const [avatarTheme, setAvatarTheme] = useState<'logo' | 'avatar'>(() => {
@@ -86,6 +108,48 @@ const Hero = () => {
       setKolkataTime(getKolkataTime());
     }, 10000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchKolkataTemp = async () => {
+      try {
+        const res = await fetch(
+          'https://api.open-meteo.com/v1/forecast?latitude=22.5726&longitude=88.3636&current=temperature_2m&timezone=Asia%2FKolkata',
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { current?: { temperature_2m?: number } };
+        const rawTemp = data.current?.temperature_2m;
+        if (typeof rawTemp === 'number' && Number.isFinite(rawTemp)) {
+          const rounded = Math.round(rawTemp);
+          setKolkataTemp(rounded);
+          try {
+            sessionStorage.setItem(
+              KOLKATA_TEMP_CACHE_KEY,
+              JSON.stringify({ temp: rounded, ts: Date.now() })
+            );
+          } catch {
+            // Ignore storage write errors
+          }
+        }
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          console.error('Failed to fetch Kolkata temperature:', err);
+        }
+      }
+    };
+
+    if (getCachedKolkataTemp() === null) {
+      fetchKolkataTemp();
+    }
+
+    const interval = setInterval(fetchKolkataTemp, KOLKATA_TEMP_TTL_MS);
+    return () => {
+      controller.abort();
+      clearInterval(interval);
+    };
   }, []);
 
   useEffect(() => {
@@ -177,6 +241,12 @@ const Hero = () => {
           </div>
 
           <div className="pb-2 md:pb-3 flex items-center gap-1.5 text-[13px] sm:text-sm font-hanken font-normal text-muted-foreground select-none">
+            {kolkataTemp !== null && (
+              <>
+                <span className="tabular-nums">{kolkataTemp}°C</span>
+                <span className="h-3.5 w-[1px] bg-border" aria-hidden="true" />
+              </>
+            )}
             <span>Kolkata, IN</span>
             <span className="h-3.5 w-[1px] bg-border" aria-hidden="true" />
             <span className="tabular-nums">{kolkataTime}</span>
