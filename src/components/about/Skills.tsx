@@ -3,9 +3,22 @@ import { LayoutGrid, List } from 'lucide-react';
 import ScrollReveal from '../ui/ScrollReveal';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { tinyTick } from '../../lib/sounds';
-import { SiC, SiCplusplus, SiGit, SiGithub } from 'react-icons/si';
+import {
+  SiC,
+  SiClaude,
+  SiCloudflare,
+  SiCplusplus,
+  SiDocker,
+  SiFastapi,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiNetlify,
+  SiSupabase,
+} from 'react-icons/si';
 
 // Import SVG icons from the components/svgs folder
+import BrandCursorIcon from '../svgs/BrandCursorIcon';
 import { Python } from '../svgs/Python';
 import Html from '../svgs/Html';
 import CSS from '../svgs/CSS';
@@ -31,6 +44,59 @@ const GitIcon = ({ className }: { className?: string }) => (
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <SiGithub className={`text-foreground ${className || ''}`} />
+);
+
+const NetlifyIcon = ({ className }: { className?: string }) => (
+  <SiNetlify className={`text-[#00C7B7] ${className || ''}`} />
+);
+
+const CloudflareIcon = ({ className }: { className?: string }) => (
+  <SiCloudflare className={`text-[#F38020] ${className || ''}`} />
+);
+
+const SupabaseIcon = ({ className }: { className?: string }) => (
+  <SiSupabase className={`text-[#3ECF8E] ${className || ''}`} />
+);
+
+const FastAPIIcon = ({ className }: { className?: string }) => (
+  <SiFastapi className={`text-[#009688] ${className || ''}`} />
+);
+
+const DockerIcon = ({ className }: { className?: string }) => (
+  <SiDocker className={`text-[#2496ED] ${className || ''}`} />
+);
+
+const FigmaIcon = ({ className }: { className?: string }) => (
+  <SiFigma className={`text-[#F24E1E] ${className || ''}`} />
+);
+
+const ClaudeIcon = ({ className }: { className?: string }) => (
+  <SiClaude className={`text-[#D97757] ${className || ''}`} />
+);
+
+const MotionIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="currentColor"
+    viewBox="2 2 20 20"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M5.33 2h13.33v6.67h-6.67zm0 6.67H12l6.67 6.67H12v6.67l-6.67-6.67z" />
+  </svg>
+);
+
+const MCPIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="currentColor"
+    viewBox="2 2 20 20"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M19.97 11.84c.66-.66 1.02-1.53 1.02-2.46s-.36-1.8-1.02-2.46l-.04-.04a3.45 3.45 0 0 0-2.46-1.02c-.17 0-.34.03-.51.05.02-.17.05-.33.05-.51 0-.93-.36-1.8-1.02-2.46s-1.53-1.02-2.46-1.02-1.8.36-2.46 1.02L3.2 10.81a.694.694 0 0 0 .98.98l7.87-7.87c.39-.39.92-.61 1.47-.61A2.08 2.08 0 0 1 15.6 5.4c0 .56-.22 1.08-.61 1.48l-5.86 5.86-.08.08c-.27.27-.27.71 0 .98.14.14.31.2.49.2s.36-.07.49-.2l5.94-5.94a2.09 2.09 0 0 1 2.95 0l.04.04c.39.39.61.92.61 1.47s-.22 1.08-.61 1.48l-7.11 7.11c-.63.63-.63 1.66 0 2.29l1.46 1.46c.14.14.31.2.49.2s.36-.07.49-.2c.27-.27.27-.71 0-.98l-1.46-1.46a.235.235 0 0 1 0-.33l7.11-7.11Z" />
+    <path d="M17.96 9.83a.694.694 0 0 0-.98-.98l-5.82 5.82c-.81.81-2.14.81-2.95 0s-.81-2.14 0-2.95l5.82-5.82a.694.694 0 0 0-.98-.98l-5.82 5.82a3.476 3.476 0 0 0 0 4.92c.68.68 1.57 1.02 2.46 1.02s1.78-.34 2.46-1.02l5.82-5.82Z" />
+  </svg>
 );
 
 type TechIcon = ComponentType<{ className?: string }>;
@@ -65,6 +131,7 @@ const TECH_CATEGORIES: TechCategory[] = [
     label: 'Frontend',
     items: [
       { name: 'Next.js', icon: NextJs, href: 'https://nextjs.org/' },
+      { name: 'Motion', icon: MotionIcon, href: 'https://motion.dev/' },
     ],
   },
   {
@@ -72,7 +139,9 @@ const TECH_CATEGORIES: TechCategory[] = [
     label: 'Backend & DB',
     items: [
       { name: 'Bun', icon: Bun, href: 'https://bun.sh/' },
+      { name: 'FastAPI', icon: FastAPIIcon, href: 'https://fastapi.tiangolo.com/' },
       { name: 'MySQL', icon: MySQL, href: 'https://www.mysql.com/' },
+      { name: 'Supabase', icon: SupabaseIcon, href: 'https://supabase.com/' },
     ],
   },
   {
@@ -80,6 +149,9 @@ const TECH_CATEGORIES: TechCategory[] = [
     label: 'Cloud & Infra',
     items: [
       { name: 'Vercel', icon: Vercel, href: 'https://vercel.com/' },
+      { name: 'Netlify', icon: NetlifyIcon, href: 'https://www.netlify.com/' },
+      { name: 'Cloudflare', icon: CloudflareIcon, href: 'https://www.cloudflare.com/' },
+      { name: 'Docker', icon: DockerIcon, href: 'https://www.docker.com/' },
     ],
   },
   {
@@ -89,6 +161,16 @@ const TECH_CATEGORIES: TechCategory[] = [
       { name: 'Git', icon: GitIcon, href: 'https://git-scm.com/' },
       { name: 'GitHub', icon: GithubIcon, href: 'https://github.com/' },
       { name: 'VS Code', icon: VisualStudioCode, href: 'https://code.visualstudio.com/' },
+      { name: 'Figma', icon: FigmaIcon, href: 'https://www.figma.com/' },
+    ],
+  },
+  {
+    number: '06',
+    label: 'AI',
+    items: [
+      { name: 'Cursor', icon: BrandCursorIcon, href: 'https://www.cursor.com/' },
+      { name: 'Claude', icon: ClaudeIcon, href: 'https://claude.ai/' },
+      { name: 'MCP', icon: MCPIcon, href: 'https://modelcontextprotocol.io/' },
     ],
   },
 ];
