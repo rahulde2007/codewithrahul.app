@@ -589,5 +589,114 @@ export const commentService = {
     }
   },
 
+  // Get site view count from dedicated site_views table
+  async getSiteViews(siteId: string = 'main-site'): Promise<number> {
+    if (!hasValidCredentials) {
+      const stored = Number(localStorage.getItem(`site_views_${siteId}`) || '0');
+      return Number.isFinite(stored) ? stored : 0;
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from('site_views')
+        .select('view_count')
+        .eq('id', siteId)
+        .single();
+
+      if (error && error.code !== 'PGRST116') {
+        throw error;
+      }
+
+      return typeof data?.view_count === 'number' ? data.view_count : 0;
+    } catch (error) {
+      console.warn('Error fetching site views:', error);
+      return 0;
+    }
+  },
+
+  // Increment site view count in dedicated site_views table and return updated count
+  async incrementSiteViews(siteId: string = 'main-site'): Promise<number> {
+    if (!hasValidCredentials) {
+      const key = `site_views_${siteId}`;
+      const current = Number(localStorage.getItem(key) || '0');
+      const next = (Number.isFinite(current) ? current : 0) + 1;
+      localStorage.setItem(key, String(next));
+      return next;
+    }
+
+    const now = new Date().toISOString();
+
+    try {
+      const { data: existingData, error: fetchError } = await supabase
+        .from('site_views')
+        .select('view_count')
+        .eq('id', siteId)
+        .single();
+
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        throw fetchError;
+      }
+
+      if (existingData) {
+        const nextCount = (existingData.view_count || 0) + 1;
+        const { data, error } = await supabase
+          .from('site_views')
+          .update({
+            view_count: nextCount,
+            updated_at: now,
+          })
+          .eq('id', siteId)
+          .select('view_count')
+          .single();
+
+        if (error) throw error;
+        return typeof data?.view_count === 'number' ? data.view_count : nextCount;
+      }
+
+      const { data, error } = await supabase
+        .from('site_views')
+        .insert({
+          id: siteId,
+          view_count: 1,
+          updated_at: now,
+        })
+        .select('view_count')
+        .single();
+
+      if (error) throw error;
+      return typeof data?.view_count === 'number' ? data.view_count : 1;
+    } catch (error) {
+      console.warn('Error incrementing site views:', error);
+      return await this.getSiteViews(siteId);
+    }
+  },
+
+  // Subscribe to real-time site_views changes
+  subscribeToSiteViews(siteId: string = 'main-site', callback: (count: number) => void) {
+    if (!supabase || typeof supabase.channel !== 'function') return () => {};
+
+    const channel = supabase
+      .channel(`site_views_channel_${siteId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'site_views',
+          filter: `id=eq.${siteId}`,
+        },
+        (payload: any) => {
+          if (payload?.new && typeof payload.new.view_count === 'number') {
+            callback(payload.new.view_count);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  },
+
 };
 

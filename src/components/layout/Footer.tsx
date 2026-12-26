@@ -7,32 +7,8 @@ import {
   ThreadsIcon,
 } from '../icons/SocialIcons';
 import { CONTACT_EMAIL } from '../../lib/contact';
-import { useVisitorCount } from '../../hooks/useVisitorCount';
 import { mouseClick, tinyTick } from '../../lib/sounds';
-
-// Helper to get ordinal suffix (st, nd, rd, th)
-export const getOrdinalSuffix = (n: number): string => {
-  const abs = Math.abs(n);
-  const mod100 = abs % 100;
-  if (mod100 >= 11 && mod100 <= 13) {
-    return 'th';
-  }
-  switch (abs % 10) {
-    case 1:
-      return 'st';
-    case 2:
-      return 'nd';
-    case 3:
-      return 'rd';
-    default:
-      return 'th';
-  }
-};
-
-// Helper to format number into English ordinal (e.g. 1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st...)
-export const getOrdinal = (n: number): string => {
-  return `${n.toLocaleString()}${getOrdinalSuffix(n)}`;
-};
+import VisitorCounter from '../VisitorCounter';
 
 const navigateLinks = [
   { name: 'Home', href: '/' },
@@ -97,8 +73,6 @@ const socialLinks = [
 ];
 
 const Footer = () => {
-  const { visitorCount } = useVisitorCount();
-
   const playClickSound = () => mouseClick();
 
   return (
@@ -195,27 +169,12 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 relative flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+        <div className="pt-6 relative flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-border to-transparent"></div>
-          <p className="text-muted-foreground text-sm font-hanken">
-            © 2026 Rahul De. All rights reserved.
+          <p className="text-muted-foreground text-xs sm:text-sm font-hanken">
+            © 2026 Rahul De
           </p>
-          {visitorCount !== null && visitorCount > 0 ? (
-            <p className="text-muted-foreground text-sm font-hanken">
-              You're the{' '}
-              <span className="font-semibold text-foreground">
-                {visitorCount.toLocaleString()}
-                <sup className="text-[10px] ml-0.5 text-[#00DC82] font-semibold">
-                  {getOrdinalSuffix(visitorCount)}
-                </sup>
-              </span>{' '}
-              visitor to my website.
-            </p>
-          ) : (
-            <p className="text-muted-foreground text-sm font-hanken">
-              Welcome!
-            </p>
-          )}
+          <VisitorCounter />
         </div>
       </div>
     </footer>
