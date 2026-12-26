@@ -5,7 +5,7 @@ export const AboutWorkspace = () => {
   return (
     <div className="mt-0 border-t border-border pt-6">
       <ScrollReveal>
-        <h2 className="text-3xl font-extrabold font-bricolage mb-6 text-foreground text-left">
+        <h2 className="font-['Instrument_Serif'] italic font-normal text-3xl sm:text-[34px] text-foreground tracking-tight leading-none mb-6 text-left">
           Workspace
         </h2>
       </ScrollReveal>
