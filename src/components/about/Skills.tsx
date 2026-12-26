@@ -10,7 +10,6 @@ import {
   SiCplusplus,
   SiDocker,
   SiFastapi,
-  SiFigma,
   SiGit,
   SiGithub,
   SiNetlify,
@@ -67,7 +66,18 @@ const DockerIcon = ({ className }: { className?: string }) => (
 );
 
 const FigmaIcon = ({ className }: { className?: string }) => (
-  <SiFigma className={`text-[#F24E1E] ${className || ''}`} />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 38 57"
+    aria-hidden="true"
+    className={className}
+  >
+    <path fill="#1ABCFE" d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" />
+    <path fill="#0ACF83" d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" />
+    <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" />
+    <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" />
+    <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" />
+  </svg>
 );
 
 const ClaudeIcon = ({ className }: { className?: string }) => (
@@ -80,7 +90,7 @@ const MotionIcon = ({ className }: { className?: string }) => (
     fill="currentColor"
     viewBox="2 2 20 20"
     aria-hidden="true"
-    className={className}
+    className={`text-[#D9B600] dark:text-[#FFF312] ${className || ''}`}
   >
     <path d="M5.33 2h13.33v6.67h-6.67zm0 6.67H12l6.67 6.67H12v6.67l-6.67-6.67z" />
   </svg>
@@ -92,7 +102,7 @@ const MCPIcon = ({ className }: { className?: string }) => (
     fill="currentColor"
     viewBox="2 2 20 20"
     aria-hidden="true"
-    className={className}
+    className={`text-foreground ${className || ''}`}
   >
     <path d="M19.97 11.84c.66-.66 1.02-1.53 1.02-2.46s-.36-1.8-1.02-2.46l-.04-.04a3.45 3.45 0 0 0-2.46-1.02c-.17 0-.34.03-.51.05.02-.17.05-.33.05-.51 0-.93-.36-1.8-1.02-2.46s-1.53-1.02-2.46-1.02-1.8.36-2.46 1.02L3.2 10.81a.694.694 0 0 0 .98.98l7.87-7.87c.39-.39.92-.61 1.47-.61A2.08 2.08 0 0 1 15.6 5.4c0 .56-.22 1.08-.61 1.48l-5.86 5.86-.08.08c-.27.27-.27.71 0 .98.14.14.31.2.49.2s.36-.07.49-.2l5.94-5.94a2.09 2.09 0 0 1 2.95 0l.04.04c.39.39.61.92.61 1.47s-.22 1.08-.61 1.48l-7.11 7.11c-.63.63-.63 1.66 0 2.29l1.46 1.46c.14.14.31.2.49.2s.36-.07.49-.2c.27-.27.27-.71 0-.98l-1.46-1.46a.235.235 0 0 1 0-.33l7.11-7.11Z" />
     <path d="M17.96 9.83a.694.694 0 0 0-.98-.98l-5.82 5.82c-.81.81-2.14.81-2.95 0s-.81-2.14 0-2.95l5.82-5.82a.694.694 0 0 0-.98-.98l-5.82 5.82a3.476 3.476 0 0 0 0 4.92c.68.68 1.57 1.02 2.46 1.02s1.78-.34 2.46-1.02l5.82-5.82Z" />
@@ -185,7 +195,7 @@ const TechPill = ({ tech }: { tech: TechItem }) => {
       onMouseEnter={() => tinyTick()}
       className="group inline-flex items-center gap-2 rounded-full bg-[#ebebed] dark:bg-[#262626] px-3 py-[5px] font-['Geist_Mono'] text-[12.5px] sm:text-[13px] leading-[1.2] tracking-[-0.01em] text-neutral-900 dark:text-[#e5e5e5] transition-colors duration-150 hover:bg-[#e0e0e4] dark:hover:bg-[#323234] hover:text-black dark:hover:text-white cursor-pointer select-none"
     >
-      <IconComponent className="w-3.5 h-3.5 shrink-0 text-neutral-800 dark:text-[#f0f0f0] group-hover:text-black dark:group-hover:text-white transition-colors" />
+      <IconComponent className="w-3.5 h-3.5 shrink-0 transition-transform duration-150 group-hover:scale-105" />
       <span>{tech.name}</span>
     </a>
   );
@@ -205,7 +215,7 @@ const TechTile = ({ tech }: { tech: TechItem }) => {
           className="group block w-[46px] h-[46px] sm:w-[48px] sm:h-[48px] rounded-[11px] p-[4px] border border-black/10 dark:border-white/[0.08] bg-black/[0.02] dark:bg-[#121213] transition-colors duration-150 hover:border-black/25 dark:hover:border-white/20 cursor-pointer select-none"
         >
           <span className="w-full h-full rounded-[7px] border border-black/[0.08] dark:border-white/[0.07] bg-white dark:bg-[#1a1a1c] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors duration-150 group-hover:bg-neutral-50 dark:group-hover:bg-[#232326]">
-            <IconComponent className="w-5 h-5 text-neutral-800 dark:text-[#ececec] group-hover:text-black dark:group-hover:text-white transition-transform duration-150 group-hover:scale-105" />
+            <IconComponent className="w-5 h-5 transition-transform duration-150 group-hover:scale-105" />
           </span>
         </a>
       </TooltipTrigger>
